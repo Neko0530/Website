@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walmart data governance — Suraj Narayanankutty</title>
+<meta name="description" content="Seven messy raw files cleaned in SQL, checked, catalogued and masked, with every dropped row and dollar accounted for.">
+<meta property="og:title" content="Walmart data governance — Suraj Narayanankutty">
+<meta property="og:description" content="Seven messy raw files cleaned in SQL, checked, catalogued and masked, with every dropped row and dollar accounted for.">
+<meta property="og:image" content="../assets/projects/walmart-governance/catalog_overview.jpg">
+<meta name="theme-color" content="#0b1046">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1046'/%3E%3Ctext x='6' y='23' font-family='Arial' font-weight='900' font-size='19' fill='%23f5f8ff'%3ES%3C/text%3E%3Ccircle cx='24' cy='21' r='3' fill='%23ffc2ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="../index.html">SURAJ<i></i></a>
+  <nav><a class="pill hide-s" href="../index.html#recent">All projects</a><a class="pill" href="https://github.com/Neko0530/Fabric-Walmart-Data-Governance" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</header>
+<div class="hero">
+  <div class="hero-in">
+    <p class="kick">Case study · December 2026 · Microsoft Fabric · Spark SQL · PySpark · Direct Lake · Power BI</p>
+    <h1>Walmart data governance</h1>
+    <p class="lede">Seven messy raw files cleaned in SQL, <b>checked, catalogued and masked</b>, with every dropped row and dollar accounted for.</p>
+    <div class="stats"><div><b>15,200 → 14,404</b><span>raw retail rows to clean rows</span></div><div><b>19</b><span>data quality checks</span></div><div><b>4,635</b><span>issues logged in the raw data</span></div><div><b>7</b><span>PII columns found and masked</span></div></div>
+  </div>
+  <div class="hero-shot frame"><img src="../assets/projects/walmart-governance/catalog_overview.jpg" alt="Walmart data catalog overview page in Power BI" width="1400" height="800" style="height:auto"></div>
+  
+</div>
+<main>
+<section class="col rv"><h2>The question</h2><p>Sales arrive from three channels (online orders, retail transactions and in-store sales) in seven CSV files, and the retail file is messy. Before anyone reports on revenue, the data needs to be cleaned, checked, catalogued and protected.</p>
+<p>The question I set myself: <b>can I show exactly what cleaning did to the numbers</b>, so a reader trusts the dashboard?</p></section><section class="col rv"><h2>What I built</h2><ol class="steps"><li><span>Loaded the 7 raw CSVs into bronze, silver and gold layers in a Fabric lakehouse.</span></li><li><span>Cleaned the retail data in SQL: trimmed text, fixed spelling and capitals, removed rows with no id, date or amount, and used <code>ROW_NUMBER()</code> to drop duplicate transactions.</span></li><li><span>Ran 19 data quality checks covering completeness, validity, uniqueness, consistency, referential integrity and privacy.</span></li><li><span>Built a data catalog of each table’s owner, layer, row count and personal-data columns. I masked customer names and emails in silver and kept them out of reporting tables.</span></li><li><span>Added a <code>West Region Manager</code> row-level security role and built a 4-page Power BI report.</span></li></ol></section><section class="col rv"><h2>What I found</h2><ul class="find"><li>15,200 raw rows became <b>14,404 clean rows, keeping 96.5% of sales value</b>.</li><li>All 8 silver and gold checks pass, and the 4,635 bronze issues are logged rather than hidden.</li><li>Rows with a bad region, payment method or status are kept and labelled <b>Unknown</b>. No values are guessed.</li><li>Sales overview: $18.7M revenue, 29K transactions, $645 average order and a 24.6% online profit margin.</li></ul><h2 style="margin-top:40px;font-size:clamp(20px,2vw,28px)">What cleaning did to the retail numbers</h2>
+<div class="bars">
+<div><span>Kept: all values valid</span><i style="width:82.2%"></i><em>82.2%</em></div>
+<div><span>Kept: some text set to Unknown</span><i style="width:14.3%"></i><em>14.3%</em></div>
+<div><span>Dropped: missing ID, date or amount</span><i class="hot" style="width:2.2%"></i><em>2.2%</em></div>
+<div><span>Dropped: repeated transaction ID</span><i class="hot" style="width:1.4%"></i><em>1.4%</em></div>
+</div>
+<p style="margin-top:12px;font-size:14px;color:#4d5480">Share of raw retail sales value ($3,790,372). 603 rows were dropped for missing fields and 193 as duplicates.</p>
+<p class="note"><b>A correction I made:</b> an earlier version reported 19,834 raw issues. 15,200 of those came from one empty export column counted once per row. Counted once, the real figure is 4,635.</p></section><section class="wide"><div class="col"><h2 class="rv">Screens</h2></div><div class="shots"><figure class="rv full"><div class="frame"><a href="../assets/projects/walmart-governance/reconciliation.jpg" target="_blank" rel="noopener"><img src="../assets/projects/walmart-governance/reconciliation.jpg" alt="Reconciliation. Rows and sales value dropped, relabelled and kept." loading="lazy"></a></div><figcaption><b>Reconciliation.</b> Rows and sales value dropped, relabelled and kept.</figcaption></figure><figure class="rv"><div class="frame"><a href="../assets/projects/walmart-governance/data_quality.jpg" target="_blank" rel="noopener"><img src="../assets/projects/walmart-governance/data_quality.jpg" alt="Data quality. Check results and the catalog with owner and sensitivity." loading="lazy"></a></div><figcaption><b>Data quality.</b> Check results and the catalog with owner and sensitivity.</figcaption></figure><figure class="rv"><div class="frame"><a href="../assets/projects/walmart-governance/sales_overview.jpg" target="_blank" rel="noopener"><img src="../assets/projects/walmart-governance/sales_overview.jpg" alt="Sales overview. Revenue by channel, top products and staff." loading="lazy"></a></div><figcaption><b>Sales overview.</b> Revenue by channel, top products and staff.</figcaption></figure></div></section>
+<p class="note col" style="margin-top:56px">The raw data files are not in the repo because they contain customer names and emails.</p>
+<div class="gh col rv"><p>The code, notebooks and queries are on GitHub.</p><a class="pill" href="https://github.com/Neko0530/Fabric-Walmart-Data-Governance" target="_blank" rel="noopener">View the repo ↗</a></div>
+<nav class="pager col"><a href="copilot-abuse-detection.html"><small>← Previous</small><strong>Copilot abuse detection</strong></a><a class="next" href="walmart-sales-analytics.html"><small>Next →</small><strong>Walmart sales analytics</strong></a></nav>
+</main>
+<footer><a href="../index.html">← Suraj Narayanankutty</a><span>Data analytics &amp; AI engineering · Mumbai</span></footer>
+<script>
+{
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
