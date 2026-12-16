@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copilot abuse detection — Suraj Narayanankutty</title>
+<meta name="description" content="Scoring 86,000 AI coding-assistant accounts for seven kinds of abuse, from stolen tokens to prompt injection, and checking the rules against real takeover labels.">
+<meta property="og:title" content="Copilot abuse detection — Suraj Narayanankutty">
+<meta property="og:description" content="Scoring 86,000 AI coding-assistant accounts for seven kinds of abuse, from stolen tokens to prompt injection, and checking the rules against real takeover labels.">
+<meta property="og:image" content="../assets/projects/copilot-abuse/overview.jpg">
+<meta name="theme-color" content="#0b1046">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1046'/%3E%3Ctext x='6' y='23' font-family='Arial' font-weight='900' font-size='19' fill='%23f5f8ff'%3ES%3C/text%3E%3Ccircle cx='24' cy='21' r='3' fill='%23ffc2ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="../index.html">SURAJ<i></i></a>
+  <nav><a class="pill hide-s" href="../index.html#recent">All projects</a><a class="pill" href="https://github.com/Neko0530/Copilot-Abuse-Detection-Fabric" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</header>
+<div class="hero">
+  <div class="hero-in">
+    <p class="kick">Case study · December 2026 · Microsoft Fabric · PySpark · Spark SQL · DAX · Power BI</p>
+    <h1>Copilot abuse detection</h1>
+    <p class="lede">Scoring <b>86,000 AI coding-assistant accounts</b> for seven kinds of abuse, from stolen tokens to prompt injection, and checking the rules against real takeover labels.</p>
+    <div class="stats"><div><b>~86K</b><span>accounts scored</span></div><div><b>3,051</b><span>accounts flagged (3.5%)</span></div><div><b>86 of 138</b><span>real account takeovers caught (62%)</span></div><div><b>~$16K</b><span>plan revenue at risk</span></div></div>
+  </div>
+  <div class="hero-shot frame"><img src="../assets/projects/copilot-abuse/overview.jpg" alt="Copilot Abuse Detection overview page in Power BI" width="1400" height="800" style="height:auto"></div>
+  
+</div>
+<main>
+<section class="col rv"><h2>The question</h2><p>An AI coding assistant gets abused in predictable ways: scripted bots, shared accounts, stolen tokens, people dodging usage limits, fraud rings on one payment card, prompt-injection attacks and policy violations.</p>
+<p>Could simple SQL rules find each pattern, give every account a risk score and tell an analyst what to do next? And would they still work on real labels, not only on data I generated?</p></section><section class="col rv"><h2>What I built</h2><ol class="steps"><li><span>Downloaded two public datasets into the lakehouse: the RBA login dataset (33M login attempts, with labels for attacker IPs and confirmed account takeovers) and the SPML prompt-injection set (16,012 prompts rated 0–10 for severity).</span></li><li><span>No public dataset of real Copilot abuse exists, so I generated plans, devices, cards and daily usage with a fixed seed, and <b>planted known abuse patterns</b> on purpose to give the rules a ground truth.</span></li><li><span>Wrote one small Spark SQL table per signal, then <code>CASE WHEN</code> flags, a 0–100 risk score, a risk tier and a main abuse type with a recommended action.</span></li><li><span>Checked the rules against the planted patterns and against the real takeover labels.</span></li><li><span>Built a Direct Lake model (TMDL) and a 3-page report: overview, investigation and a hidden account-detail drill-through page.</span></li></ol></section><section class="col rv"><h2>What I found</h2><ul class="find"><li>3,051 of about 86,000 accounts were flagged: <b>93 High</b>, 2,825 Medium and 153 Low.</li><li>Planted patterns caught: fraud ring 150/150, prompt injection 1,300/1,300, limit evasion 231/240, scripted use 940/1,000.</li><li><b>The honest test:</b> using only attacker-IP and country signals, the rules caught <b>86 of 138 real takeovers (62%)</b>, and also flagged 187 of 86K clean accounts.</li><li>Prompt injection is the biggest abuse type, and spikes in blocked requests line up with accounts hitting their plan limit.</li></ul></section><section class="wide"><div class="col"><h2 class="rv">Screens</h2></div><div class="shots"><figure class="rv full"><div class="frame"><a href="../assets/projects/copilot-abuse/takeover_check.jpg" target="_blank" rel="noopener"><img src="../assets/projects/copilot-abuse/takeover_check.jpg" alt="Takeover check. The rules tested against real takeover labels from the RBA dataset." loading="lazy"></a></div><figcaption><b>Takeover check.</b> The rules tested against real takeover labels from the RBA dataset.</figcaption></figure><figure class="rv"><div class="frame"><a href="../assets/projects/copilot-abuse/investigation.jpg" target="_blank" rel="noopener"><img src="../assets/projects/copilot-abuse/investigation.jpg" alt="Investigation. Flagged accounts ranked, with a decomposition tree." loading="lazy"></a></div><figcaption><b>Investigation.</b> Flagged accounts ranked, with a decomposition tree.</figcaption></figure><figure class="rv"><div class="frame"><a href="../assets/projects/copilot-abuse/bookmark.jpg" target="_blank" rel="noopener"><img src="../assets/projects/copilot-abuse/bookmark.jpg" alt="High Risk Only. A bookmark that filters to the 93 high-risk accounts." loading="lazy"></a></div><figcaption><b>High Risk Only.</b> A bookmark that filters to the 93 high-risk accounts.</figcaption></figure><figure class="rv"><div class="frame"><a href="../assets/projects/copilot-abuse/account_detail.jpg" target="_blank" rel="noopener"><img src="../assets/projects/copilot-abuse/account_detail.jpg" alt="Account detail. Login history, countries, attacker-IP logins and the recommended action." loading="lazy"></a></div><figcaption><b>Account detail.</b> Login history, countries, attacker-IP logins and the recommended action.</figcaption></figure><figure class="rv"><div class="frame"><a href="../assets/projects/copilot-abuse/rule_check.jpg" target="_blank" rel="noopener"><img src="../assets/projects/copilot-abuse/rule_check.jpg" alt="Rule check. Spark SQL puts every account into a risk tier." loading="lazy"></a></div><figcaption><b>Rule check.</b> Spark SQL puts every account into a risk tier.</figcaption></figure></div></section>
+<p class="note col" style="margin-top:56px">“Copilot” here means a generic AI coding assistant used as a case study. This is a portfolio project built on public and generated data, not real Microsoft or GitHub telemetry.</p>
+<div class="gh col rv"><p>The code, notebooks and queries are on GitHub.</p><a class="pill" href="https://github.com/Neko0530/Copilot-Abuse-Detection-Fabric" target="_blank" rel="noopener">View the repo ↗</a></div>
+<nav class="pager col"><a href="bank-data-governance.html"><small>← Previous</small><strong>Bank data governance</strong></a><a class="next" href="walmart-data-governance.html"><small>Next →</small><strong>Walmart data governance</strong></a></nav>
+</main>
+<footer><a href="../index.html">← Suraj Narayanankutty</a><span>Data analytics &amp; AI engineering · Mumbai</span></footer>
+<script>
+{
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
